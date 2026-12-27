@@ -35,9 +35,9 @@ Toparius discovers, maps, and monitors your network infrastructure. Built for ma
    └───────┘ └───────┘ └───────┘
 ```
 
-**Server**: Go binary with embedded React frontend. Single binary, zero runtime dependencies. Hosts the web UI, REST API, alert engine, and database. Runs on Linux (amd64, armv7).
+**Server**: Go binary with embedded React frontend. Single binary, zero runtime dependencies. Hosts the web UI, REST API, alert engine, and database. Runs on Linux (amd64).
 
-**Agent**: Lightweight Go binary deployed to each site. Discovers devices, polls SNMP metrics, and reports back to the server over HTTPS. Auto-updates from the server. Runs on Linux (amd64, armv7) and Windows (installed as a service).
+**Agent**: Lightweight Go binary deployed to each site. Discovers devices, polls SNMP metrics, and reports back to the server over HTTPS. Auto-updates from the server. Runs on Linux (amd64) and Windows (installed as a service).
 
 ---
 
@@ -45,8 +45,8 @@ Toparius discovers, maps, and monitors your network infrastructure. Built for ma
 
 ### Requirements
 
-- **Server OS**: Ubuntu/Debian (amd64 or armv7)
-- **Agent OS**: Linux (amd64, armv7) or Windows (amd64)
+- **Server OS**: Ubuntu/Debian (amd64)
+- **Agent OS**: Linux (amd64) or Windows (amd64)
 - **Server**: 1 CPU, 512 MB RAM minimum
 - **Agent**: Minimal — runs on any Linux box or Windows machine at the site
 - **Database**: SQLite (default, zero-config) or PostgreSQL
@@ -59,7 +59,7 @@ Download the latest `.deb` packages from [Releases](https://github.com/DiAhman-C
 **Server:**
 
 ```bash
-# Download and install (use _armhf.deb for Raspberry Pi / ARM devices)
+# Download and install
 wget https://github.com/DiAhman-Contracting/Toparius-Official/releases/latest/download/toparius-server_amd64.deb
 sudo dpkg -i toparius-server_amd64.deb
 
@@ -75,7 +75,7 @@ sudo systemctl enable --now toparius-server
 **Agent (Linux):**
 
 ```bash
-# Download and install (use _armhf.deb for Raspberry Pi / ARM devices)
+# Download and install
 wget https://github.com/DiAhman-Contracting/Toparius-Official/releases/latest/download/toparius-agent_amd64.deb
 sudo dpkg -i toparius-agent_amd64.deb
 
@@ -90,7 +90,7 @@ sudo systemctl enable --now toparius-agent
 
 Download the Windows installer from the server UI (Agents page), or use the one-line deploy command.
 
-Or use the **one-line deploy** from the Toparius server UI — go to Agents, create an agent, and copy the install command. Supports Linux (amd64, armv7) and Windows.
+Or use the **one-line deploy** from the Toparius server UI — go to Agents, create an agent, and copy the install command. Supports Linux (amd64) and Windows.
 
 ### Option 2: Docker
 
