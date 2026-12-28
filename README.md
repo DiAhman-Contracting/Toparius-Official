@@ -16,7 +16,7 @@ Toparius discovers, maps, and monitors your network infrastructure. Built for ma
 - **Device Knowledge Base** — 65,000+ device profiles from IANA enterprise OIDs; auto-classifies devices by sysObjectID and sysDescr; self-healing device types on re-scan
 - **Reports & SLA** — Scheduled PDF/CSV reports, uptime tracking, SLA compliance per client
 - **Documentation** — Built-in documentation wiki per client/site with Markdown support
-- **Agent-based** — Lightweight agents deployed per site with auto-update, Windows service support, and one-line installer
+- **Agent-based** — Lightweight agents deployed per site with auto-update and a one-line installer
 
 ## Architecture
 
@@ -37,7 +37,7 @@ Toparius discovers, maps, and monitors your network infrastructure. Built for ma
 
 **Server**: Go binary with embedded React frontend. Single binary, zero runtime dependencies. Hosts the web UI, REST API, alert engine, and database. Runs on Linux (amd64).
 
-**Agent**: Lightweight Go binary deployed to each site. Discovers devices, polls SNMP metrics, and reports back to the server over HTTPS. Auto-updates from the server. Runs on Linux (amd64) and Windows (installed as a service).
+**Agent**: Lightweight Go binary deployed to each site. Discovers devices, polls SNMP metrics, and reports back to the server over HTTPS. Runs on Linux (amd64), where it updates itself from the server.
 
 ---
 
@@ -46,9 +46,9 @@ Toparius discovers, maps, and monitors your network infrastructure. Built for ma
 ### Requirements
 
 - **Server OS**: Ubuntu/Debian (amd64)
-- **Agent OS**: Linux (amd64) or Windows (amd64)
+- **Agent OS**: Linux (amd64)
 - **Server**: 1 CPU, 512 MB RAM minimum
-- **Agent**: Minimal — runs on any Linux box or Windows machine at the site
+- **Agent**: Minimal — runs on any Linux box at the site
 - **Database**: SQLite (default, zero-config) or PostgreSQL
 - **Network**: Agent needs ICMP and SNMP access to target subnets; server needs to be reachable from agents on port 8080 (default, HTTPS)
 
@@ -86,13 +86,11 @@ sudo nano /etc/toparius/toparius-agent.yaml
 sudo systemctl enable --now toparius-agent
 ```
 
-**Agent (Windows):**
-
-Download the Windows installer from the server UI (Agents page), or use the one-line deploy command.
-
-Or use the **one-line deploy** from the Toparius server UI — go to Agents, create an agent, and copy the install command. Supports Linux (amd64) and Windows.
+Or use the **one-line deploy** from the Toparius server UI — go to Agents, create an agent, and copy the install command. Supports Linux (amd64).
 
 ### Option 2: Docker
+
+Images are linux/amd64. They never update themselves; update by pulling a newer image (see Upgrading).
 
 ```bash
 # Pull images
@@ -154,9 +152,9 @@ Environment variables override config with the `TOPARIUS_` prefix (e.g., `TOPARI
 server:
   url: "https://your-server:8080"
   api_key: ""  # from Toparius server UI
-
-# Skip TLS verification (required when server uses self-signed cert)
-tls_skip_verify: true
+  # The server's CA certificate, copied from /var/lib/toparius/tls/ca.crt on the server
+  # (an older install without ca.crt: copy server.crt). The agent checks every connection against it.
+  ca_cert_path: "/etc/toparius/ca.crt"
 
 agent:
   site_id: ""  # assigned during registration
