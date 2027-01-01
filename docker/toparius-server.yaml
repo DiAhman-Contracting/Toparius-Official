@@ -14,8 +14,10 @@ database:
   dsn: "/var/lib/toparius/toparius.db"
 
 auth:
-  # CHANGE THIS — generate with: openssl rand -hex 32
-  jwt_secret: "change-me-in-production-use-openssl-rand-hex-32"
+  # REQUIRED: the server refuses to start while this is empty. Generate your
+  # own with: openssl rand -hex 32 and never use a value copied from
+  # documentation or an example.
+  jwt_secret: ""
   access_token_ttl: "15m"
   refresh_token_ttl: "168h"  # 7 days
 

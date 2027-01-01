@@ -88,25 +88,6 @@ sudo systemctl enable --now toparius-agent
 
 Or use the **one-line deploy** from the Toparius server UI — go to Agents, create an agent, and copy the install command. Supports Linux (amd64).
 
-### Option 2: Docker
-
-Images are linux/amd64. They never update themselves; update by pulling a newer image (see Upgrading).
-
-```bash
-# Pull images
-docker pull ghcr.io/diahman-contracting/toparius-server:latest
-docker pull ghcr.io/diahman-contracting/toparius-agent:latest
-
-# Or use docker-compose (download from this repo)
-wget https://raw.githubusercontent.com/DiAhman-Contracting/Toparius-Official/main/docker/docker-compose.yml
-wget https://raw.githubusercontent.com/DiAhman-Contracting/Toparius-Official/main/docker/toparius-server.yaml
-wget https://raw.githubusercontent.com/DiAhman-Contracting/Toparius-Official/main/docker/toparius-agent.yaml
-
-docker compose up -d
-```
-
-> **Note**: The agent container requires `network_mode: host` and `CAP_NET_RAW` for ICMP/SNMP discovery on the local network.
-
 ---
 
 ## Configuration
@@ -123,8 +104,9 @@ database:
   dsn: "/var/lib/toparius/toparius.db"
 
 auth:
-  # CHANGE THIS — generate with: openssl rand -hex 32
-  jwt_secret: "change-me-in-production"
+  # REQUIRED: generate your own with: openssl rand -hex 32
+  # (the server refuses to start without one)
+  jwt_secret: ""
   access_token_ttl: "15m"
   refresh_token_ttl: "168h"
 
@@ -181,13 +163,6 @@ sudo systemctl restart toparius-server
 ```
 
 Agents auto-update from the server when a new version is available. The server `.deb` bundles the matching agent binary.
-
-**Docker:**
-
-```bash
-docker compose pull
-docker compose up -d
-```
 
 ---
 
